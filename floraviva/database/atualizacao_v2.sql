@@ -1,0 +1,3 @@
+USE floraviva;
+ALTER TABLE usuarios ADD COLUMN foto VARCHAR(100) DEFAULT NULL AFTER quantidade_plantas;
+ALTER TABLE plantas ADD COLUMN foto VARCHAR(100) DEFAULT NULL AFTER apelido;

@@ -1,0 +1,11 @@
+ALTER TABLE especies ADD COLUMN IF NOT EXISTS temperatura_maxima DECIMAL(5,2) NOT NULL DEFAULT 35.00;
+CREATE TABLE IF NOT EXISTS notificacoes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    planta_id INT NOT NULL,
+    temperatura DECIMAL(5,2) NOT NULL,
+    limite DECIMAL(5,2) NOT NULL,
+    criada_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    lida_em DATETIME DEFAULT NULL,
+    INDEX (planta_id, lida_em),
+    FOREIGN KEY (planta_id) REFERENCES plantas(id) ON DELETE CASCADE
+);
